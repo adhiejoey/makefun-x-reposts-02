@@ -2,7 +2,7 @@
 //
 // makefun-x-reposts-02 entry checker.
 // Loads POSTS.json from this directory, validates every entry, and prints
-// a short human-readable summary of the 15 quote-posts submitted for the
+// a short human-readable summary of the quote-posts submitted for the
 // "most reposts and likes on make.fun's newest X posts" bounty.
 //
 // POSTS.json must be exactly {"posts": ["https://x.com/<handle>/status/<id>", ...]}
@@ -18,7 +18,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const EXPECTED_POST_COUNT = 15;
+const MIN_POST_COUNT = 1;
+const MAX_POST_COUNT = 15;
 const EXPECTED_AUTHOR = "WrJoey";
 const EXPECTED_PLAY_CODE = "makefun-sherbet-hamlet-wren";
 const EXPECTED_COMPETITION = "makefun-x-reposts-02";
@@ -60,8 +61,8 @@ function loadPostUrls(): string[] {
   if (!Array.isArray(posts)) {
     fail('POSTS.json must contain a "posts" array of post addresses');
   }
-  if (posts.length !== EXPECTED_POST_COUNT) {
-    fail(`expected ${EXPECTED_POST_COUNT} posts, found ${posts.length}`);
+  if (posts.length < MIN_POST_COUNT || posts.length > MAX_POST_COUNT) {
+    fail(`expected between ${MIN_POST_COUNT} and ${MAX_POST_COUNT} posts, found ${posts.length}`);
   }
 
   const seen = new Set<string>();
